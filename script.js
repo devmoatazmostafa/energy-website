@@ -7,9 +7,6 @@ const getElement = (id) => document.getElementById(id);
 // اللغة الافتراضية للموقع هي العربية.
 let currentLanguage = "ar";
 
-// قراءة المظهر المحفوظ، مع استخدام الوضع الداكن إذا لم يوجد اختيار سابق.
-let currentTheme = localStorage.getItem("energy-theme") || "dark";
-
 /**
  * تعرض القسم الذي اختاره المستخدم وتخفي باقي الأقسام.
  * @param {string} page اسم القسم المطلوب.
@@ -49,40 +46,6 @@ function setLanguage(language) {
   if (languageButton) {
     languageButton.textContent = language === "ar" ? "EN" : "عربي";
   }
-
-  // تحديث نص زر المظهر ليتوافق مع اللغة المختارة.
-  setTheme(currentTheme);
-}
-
-
-/**
- * تغيّر مظهر الموقع بين الوضع الداكن والفاتح.
- * @param {"dark" | "light"} theme المظهر المطلوب.
- */
-function setTheme(theme) {
-  currentTheme = theme;
-
-  // وضع قيمة على عنصر HTML لتفعيل ألوان CSS المناسبة.
-  document.documentElement.dataset.theme = theme;
-
-  // تحديث نص الزر ووصفه لبرامج قراءة الشاشة.
-  const themeButton = getElement("themeBtn");
-  if (themeButton) {
-    const isDark = theme === "dark";
-    themeButton.textContent = isDark
-      ? (currentLanguage === "ar" ? "☀️ فاتح" : "☀️ Light")
-      : (currentLanguage === "ar" ? "🌙 داكن" : "🌙 Dark");
-    themeButton.setAttribute(
-      "aria-label",
-      isDark
-        ? (currentLanguage === "ar" ? "التبديل إلى الوضع الفاتح" : "Switch to light mode")
-        : (currentLanguage === "ar" ? "التبديل إلى الوضع الداكن" : "Switch to dark mode")
-    );
-    themeButton.setAttribute("aria-pressed", String(!isDark));
-  }
-
-  // حفظ اختيار المستخدم حتى يظل كما هو عند فتح الموقع مرة أخرى.
-  localStorage.setItem("energy-theme", theme);
 }
 
 // ربط أزرار شريط التنقل بالأقسام المقابلة لها.
@@ -121,13 +84,3 @@ if (mainLogo) {
   });
 }
 
-// تبديل المظهر عند الضغط على زر الوضع الفاتح/الداكن.
-const themeButton = getElement("themeBtn");
-if (themeButton) {
-  themeButton.addEventListener("click", () => {
-    setTheme(currentTheme === "dark" ? "light" : "dark");
-  });
-}
-
-// تطبيق المظهر المحفوظ عند فتح الموقع.
-setTheme(currentTheme);
