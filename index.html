@@ -1,6 +1,24 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
-<head>
+<head><style>
+    body {
+        background-color: #111;
+        color: white;
+        transition: 0.3s;
+    }
+
+    body.light-mode {
+        background-color: white;
+        color: black;
+    }
+
+    #themeBtn {
+        padding: 10px 20px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+    }
+</style>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ENERGY TEAM | We Build Your Ideas</title>
@@ -67,7 +85,8 @@ textarea{resize:vertical;min-height:120px}
 </style>
 </head>
 <body>
-<div class="game">
+<button id="themeBtn">🌙 Dark Mode</button>
+  <div class="game">
   <header class="topbar">
     <div class="brand">ENERGY<span style="color:#f5f3ea">.</span></div>
     <nav class="nav" aria-label="Main navigation">
@@ -180,6 +199,17 @@ if(!$("logo").src || !$("logo").src.startsWith("data:image/")){
   $("logo").hidden = true;
   $("fallback").hidden = false;
 }
+    const themeBtn = document.getElementById("themeBtn");
+
+    themeBtn.addEventListener("click", function() {
+        document.body.classList.toggle("light-mode");
+
+        if (document.body.classList.contains("light-mode")) {
+            themeBtn.textContent = "🌙 Dark Mode";
+        } else {
+            themeBtn.textContent = "☀️ Light Mode";
+        }
+    });
 </script>
 </body>
 </html>
