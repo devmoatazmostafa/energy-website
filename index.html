@@ -361,6 +361,158 @@ h2 {
   margin:0;
   font-size:14px
 }
+/* ينسق شريط عرض الإطلاق والخصم أعلى بطاقات الباقات. */
+.offer-banner {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  margin:18px 0 8px;
+  padding:14px 18px;
+  border:1px solid #f5c20a66;
+  border-right:4px solid var(--yellow);
+  border-radius:14px;
+  background:linear-gradient(110deg,#f5c20a20,transparent 78%);
+}
+/* يرتب عنوان العرض والنص التوضيحي تحته. */
+.offer-banner > div {
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+}
+/* يبرز عنوان عرض الإطلاق. */
+.offer-banner strong {
+  color:var(--ink);
+  font-size:16px;
+}
+/* يضبط حجم النص التوضيحي للعرض. */
+.offer-banner span {
+  color:var(--muted);
+  font-size:13px;
+}
+/* ينسق شارة نسبة الخصم. */
+.discount-chip,
+.package-tag {
+  flex:0 0 auto;
+  padding:5px 11px;
+  border-radius:20px;
+  background:var(--yellow);
+  color:#111 !important;
+  font-size:12px !important;
+  font-weight:900;
+}
+/* يضبط المسافات بين بطاقات الأسعار. */
+.pricing-cards {
+  align-items:stretch;
+  margin-top:14px;
+}
+/* يجعل كل بطاقة سعر مرتبة رأسيًا حتى تصطف أزرار الطلب. */
+.price-card {
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+  gap:5px;
+}
+/* يبرز الباقة المقترحة بإطار أصفر بسيط. */
+.featured-package {
+  border-color:var(--yellow);
+  box-shadow:0 8px 22px #f5c20a18;
+}
+/* يضع شارة الباقة المقترحة في أعلى البطاقة. */
+.package-tag {
+  align-self:flex-start;
+  margin-bottom:3px;
+}
+/* ينسق وصفًا قصيرًا أسفل اسم كل باقة. */
+.price-caption {
+  min-height:25px;
+  margin:0 !important;
+  font-size:13px !important;
+}
+/* يرتب كلمة يبدأ من والسعر والعملة في سطر واحد. */
+.price-line {
+  display:flex;
+  align-items:baseline;
+  flex-wrap:wrap;
+  gap:6px;
+  margin:5px 0 8px;
+  color:var(--muted);
+  font-size:12px;
+}
+/* يبرز رقم السعر عن باقي النص. */
+.price-line strong {
+  color:var(--ink);
+  font:900 34px/1.2 'Exo 2',sans-serif;
+}
+/* يظهر السعر قبل العرض باللون الأحمر مع خط أحمر يوضح أنه السعر القديم. */
+.old-price {
+  color:#dc2626;
+  font:700 18px/1.2 'Exo 2',sans-serif;
+  text-decoration:line-through;
+  text-decoration-color:#dc2626;
+  text-decoration-thickness:2px;
+  opacity:.9;
+}
+/* يبرز السعر الجديد بعد الخصم بلون الهوية الأصفر وحجم أوضح. */
+.sale-price {
+  color:var(--yellow) !important;
+}
+/* ينسق قائمة ما تتضمنه كل باقة. */
+.package-features {
+  display:grid;
+  gap:7px;
+  margin:0 0 12px;
+  padding:0 18px 0 0;
+  color:var(--muted);
+  font-size:13px;
+}
+/* يلون علامة كل عنصر في قائمة مميزات الباقة بالأصفر. */
+.package-features li::marker {
+  color:var(--yellow);
+}
+/* يجعل زر طلب الباقة في أسفل البطاقة وبعرضها. */
+.package-cta {
+  width:100%;
+  margin-top:auto;
+  padding:9px 12px;
+  font-size:13px;
+}
+/* يوضح سياسة التعليقات العربية وتسليم نسخة بدون تعليقات. */
+.code-comments-note {
+  margin-top:18px;
+  padding:13px 16px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:var(--panel2);
+}
+/* ينسق عنوان ملاحظة الكود والتعليقات. */
+.code-comments-note strong {
+  color:var(--ink);
+  font-size:14px;
+}
+/* يضبط نص سياسة التعليقات. */
+.code-comments-note p {
+  margin:4px 0 0;
+  font-size:13px;
+}
+/* ينسق شارة قيمة التوفير أسفل سعر كل باقة بعد خصم الافتتاح. */
+.saving-note {
+  align-self:flex-start;
+  margin:-3px 0 8px;
+  padding:3px 9px;
+  border-radius:20px;
+  background:#f5c20a22;
+  color:var(--ink);
+  font-size:11px;
+  font-weight:900;
+}
+/* ينسق الملاحظة الصغيرة الخاصة بالأسعار والخصم. */
+.pricing-disclaimer {
+  margin:12px 2px 4px;
+  font-size:12px;
+}
+
 /* يحدد العرض الأقصى لمنطقة التواصل. */
 .contact-box {
   max-width:760px;
@@ -740,6 +892,17 @@ body.dark .logo-wrap,body.dark .logo-wrap:before {
   p { font-size:clamp(13px,3.5vw,16px); margin:5px 0 12px; }
   .eyebrow { font-size:clamp(14px,3.8vw,18px); }
   .logo { max-height: min(28vh,170px); }
+  /* يجعل شريط العرض عموديًا على الشاشات الضيقة حتى لا تتزاحم الكتابة والشارة. */
+  .offer-banner { align-items:flex-start; padding:11px 12px; gap:8px; }
+  .offer-banner strong { font-size:14px; }
+  .offer-banner span { font-size:11px; }
+  /* يقلل الفراغات داخل بطاقات الأسعار على الهاتف. */
+  .price-card { padding:12px; }
+  .price-line strong { font-size:29px; }
+  .package-features { gap:5px; font-size:12px; }
+  .package-cta { padding:8px 9px; }
+  .code-comments-note { margin-top:12px; padding:10px 12px; }
+  .pricing-disclaimer { font-size:11px; }
   .cards { gap:8px; margin-top:12px; }
   .card { padding:10px; }
   .card p { font-size:12px; }
@@ -776,7 +939,7 @@ body.dark .logo-wrap,body.dark .logo-wrap:before {
             <div class="eyebrow" data-ar="فريق تقني يبني أفكارك" data-en="A DIGITAL TEAM THAT BUILDS YOUR IDEAS">فريق تقني يبني أفكارك</div>
             <h1 data-ar="أهلاً بك في <span>ENERGY TEAM</span>" data-en="WELCOME TO <span>ENERGY TEAM</span>">أهلاً بك في <span>ENERGY TEAM</span></h1>
             <p data-ar="عندك فكرة؟ إحنا هنا نساعدك نحولها لموقع إلكتروني من الصفر، بتصميم مميز وتجربة سهلة." data-en="Have an idea? We help turn it into a website from scratch, with a unique design and a smooth experience.">عندك فكرة؟ إحنا هنا نساعدك نحولها لموقع إلكتروني من الصفر، بتصميم مميز وتجربة سهلة.</p>
-            <button class="cta" data-go="projects" data-ar="اكتشف خدماتنا ←" data-en="Explore our services →">اكتشف خدماتنا ←</button>
+            <button class="cta" data-go="projects" data-ar="اكتشف باقاتنا ←" data-en="Explore our packages →">اكتشف باقاتنا ←</button>
           </div>
           <div class="logo-wrap"><img class="logo" id="logo" alt="ENERGY TEAM logo"><div class="logo-fallback" id="fallback" hidden>ENERGY</div></div>
         </div>
@@ -803,17 +966,84 @@ body.dark .logo-wrap,body.dark .logo-wrap:before {
 
       </section>
 
-      <!-- صفحة الخدمات: تعرض الخدمات التي يقدمها الفريق. -->
-<section class="view" id="projects">
-        <div class="eyebrow" data-ar="إيه اللي بنقدمه؟" data-en="WHAT WE DO">إيه اللي بنقدمه؟</div>
-        <h2 data-ar="نبني موقعك <span>من الصفر</span>" data-en="WE BUILD YOUR WEBSITE <span>FROM SCRATCH</span>">نبني موقعك <span>من الصفر</span></h2>
-        <p data-ar="من أول الفكرة لحد ما موقعك يبقى جاهز للناس على الإنترنت. دي بداية خدمات ENERGY TEAM." data-en="From the first idea until your website is ready for people online. This is where ENERGY TEAM services begin.">من أول الفكرة لحد ما موقعك يبقى جاهز للناس على الإنترنت. دي بداية خدمات ENERGY TEAM.</p>
-        <div class="cards">
-          <article class="card"><div class="symbol">01</div><h3 data-ar="تصميم المواقع" data-en="Website Design">تصميم المواقع</h3><p data-ar="تصميم واجهة عصرية تناسب فكرتك وهويتك." data-en="A modern interface that fits your idea and identity.">تصميم واجهة عصرية تناسب فكرتك وهويتك.</p></article>
-          <article class="card"><div class="symbol">02</div><h3 data-ar="تطوير المواقع" data-en="Website Development">تطوير المواقع</h3><p data-ar="تحويل التصميم إلى موقع يعمل على الموبايل والكمبيوتر." data-en="Turn the design into a website that works on phones and computers.">تحويل التصميم إلى موقع يعمل على الموبايل والكمبيوتر.</p></article>
-          <article class="card"><div class="symbol">03</div><h3 data-ar="مواقع شخصية وتجارية" data-en="Personal & Business Sites">مواقع شخصية وتجارية</h3><p data-ar="مواقع للتعريف بالأشخاص والفرق والمشاريع والخدمات." data-en="Websites for people, teams, projects, and services.">مواقع للتعريف بالأشخاص والفرق والمشاريع والخدمات.</p></article>
-          <article class="card"><div class="symbol">04</div><h3 data-ar="تطوير مستمر" data-en="Continuous Improvement">تطوير مستمر</h3><p data-ar="نطور الموقع ونضيف له أفكارًا ومميزات مع الوقت." data-en="Improve the website and add new ideas and features over time.">نطور الموقع ونضيف له أفكارًا ومميزات مع الوقت.</p></article>
+      <!-- صفحة الباقات: تعرض أسعار إنشاء المواقع وتعديل المواقع الموجودة والعرض الحالي. -->
+      <section class="view" id="projects">
+        <!-- عنوان صغير يوضح أن هذه الصفحة مخصصة للباقات والأسعار. -->
+        <div class="eyebrow" data-ar="اختار الخدمة المناسبة ليك" data-en="CHOOSE THE RIGHT PACKAGE FOR YOU">اختار الخدمة المناسبة ليك</div>
+        <h2 data-ar="باقات ENERGY <span>TEAM</span>" data-en="ENERGY TEAM <span>PACKAGES</span>">باقات ENERGY <span>TEAM</span></h2>
+        <p data-ar="سواء عندك موقع وعايز تطوره، أو عندك فكرة وعايز تبدأ موقعك من الصفر، عندنا باقة مناسبة ليك." data-en="Whether you already have a website to improve or an idea you want to build from scratch, there is a package for you.">سواء عندك موقع وعايز تطوره، أو عندك فكرة وعايز تبدأ موقعك من الصفر، عندنا باقة مناسبة ليك.</p>
+
+        <!-- صندوق عرض الافتتاح: يوضح أن خصم 30% يسري على جميع الباقات. -->
+        <div class="offer-banner">
+          <div>
+            <strong data-ar="عرض الافتتاح من ENERGY TEAM" data-en="ENERGY TEAM GRAND OPENING OFFER">عرض الافتتاح من ENERGY TEAM</strong>
+            <span data-ar="خصم 30% على جميع الباقات لفترة محدودة." data-en="30% off all packages for a limited time.">خصم 30% على جميع الباقات لفترة محدودة.</span>
+          </div>
+          <span class="discount-chip" data-ar="خصم 30%" data-en="30% OFF">خصم 30%</span>
         </div>
+
+        <!-- بطاقات الأسعار: كل سعر مبدئي ويتحدد نهائيًا بعد معرفة تفاصيل الطلب. -->
+        <div class="cards pricing-cards">
+          <!-- الباقة الأولى: تعديلات بسيطة على موقع موجود بالفعل. -->
+          <article class="card price-card">
+            <div class="symbol">01 / EDIT</div>
+            <h3 data-ar="تعديل موقعك" data-en="Website Updates">تعديل موقعك</h3>
+            <p class="price-caption" data-ar="عندك موقع وعايز تحسّنه؟" data-en="Already have a site to improve?">عندك موقع وعايز تحسّنه؟</p>
+            <!-- السعر قبل الخصم مشطوب بالأحمر، والسعر بعد خصم 30% ظاهر بالأصفر. -->
+            <div class="price-line"><span data-ar="بدلًا من" data-en="Was">بدلًا من</span><del class="old-price">50</del><span data-ar="الآن يبدأ من" data-en="Now starting at">الآن يبدأ من</span><strong class="sale-price">35+</strong><span data-ar="ريال سعودي" data-en="SAR">ريال سعودي</span></div>
+            <div class="saving-note" data-ar="وفّرت 15 ريال" data-en="You save SAR 15">وفّرت 15 ريال</div>
+            <ul class="package-features">
+              <li data-ar="تعديل النصوص والصور والألوان." data-en="Update text, images, and colors.">تعديل النصوص والصور والألوان.</li>
+              <li data-ar="تحسين ترتيب العناصر وتنسيقها." data-en="Improve layout and element styling.">تحسين ترتيب العناصر وتنسيقها.</li>
+              <li data-ar="إصلاح أخطاء بسيطة في شكل الموقع." data-en="Fix simple visual issues.">إصلاح أخطاء بسيطة في شكل الموقع.</li>
+            </ul>
+            <button class="cta package-cta" data-go="contact" data-ar="اطلب تعديل موقعك" data-en="Request an update">اطلب تعديل موقعك</button>
+          </article>
+
+          <!-- الباقة الثانية: إنشاء صفحة تعريفية واحدة من البداية. -->
+          <article class="card price-card featured-package">
+            <div class="package-tag" data-ar="اختيار مناسب للبداية" data-en="GREAT FOR STARTING">اختيار مناسب للبداية</div>
+            <div class="symbol">02 / START</div>
+            <h3 data-ar="موقع من الصفر" data-en="Website From Scratch">موقع من الصفر</h3>
+            <p class="price-caption" data-ar="صفحة تعريفية بفكرتك أو مشروعك." data-en="A landing page for your idea or project.">صفحة تعريفية بفكرتك أو مشروعك.</p>
+            <!-- السعر قبل الخصم مشطوب بالأحمر، والسعر بعد خصم 30% ظاهر بالأصفر. -->
+            <div class="price-line"><span data-ar="بدلًا من" data-en="Was">بدلًا من</span><del class="old-price">150</del><span data-ar="الآن يبدأ من" data-en="Now starting at">الآن يبدأ من</span><strong class="sale-price">105+</strong><span data-ar="ريال سعودي" data-en="SAR">ريال سعودي</span></div>
+            <div class="saving-note" data-ar="وفّرت 45 ريال" data-en="You save SAR 45">وفّرت 45 ريال</div>
+            <ul class="package-features">
+              <li data-ar="تصميم صفحة بأقسام أساسية واضحة." data-en="A page with clear essential sections.">تصميم صفحة بأقسام أساسية واضحة.</li>
+              <li data-ar="ألوان وتنسيق يناسب هوية مشروعك." data-en="Colors and styling that fit your brand.">ألوان وتنسيق يناسب هوية مشروعك.</li>
+              <li data-ar="مناسب للموبايل والكمبيوتر." data-en="Responsive on phones and computers.">مناسب للموبايل والكمبيوتر.</li>
+              <li data-ar="تسليم ملفات HTML وCSS وJavaScript." data-en="Delivery of HTML, CSS, and JavaScript files.">تسليم ملفات HTML وCSS وJavaScript.</li>
+            </ul>
+            <button class="cta package-cta" data-go="contact" data-ar="ابدأ موقعك" data-en="Build my website">ابدأ موقعك</button>
+          </article>
+
+          <!-- الباقة الثالثة: صفحة تعريفية أكبر بعدد أقسام ومحتوى أكثر. -->
+          <article class="card price-card">
+            <div class="symbol">03 / PLUS</div>
+            <h3 data-ar="موقع بتفاصيل أكثر" data-en="Extended Website">موقع بتفاصيل أكثر</h3>
+            <p class="price-caption" data-ar="للمشاريع اللي محتاجة أقسام ومحتوى أكثر." data-en="For projects that need more sections and content.">للمشاريع اللي محتاجة أقسام ومحتوى أكثر.</p>
+            <!-- السعر الأساسي 250 ريال مشطوب بالأحمر، والسعر بعد خصم 30% يبدأ من 175 ريال. -->
+            <div class="price-line"><span data-ar="بدلًا من" data-en="Was">بدلًا من</span><del class="old-price">250</del><span data-ar="الآن يبدأ من" data-en="Now starting at">الآن يبدأ من</span><strong class="sale-price">175+</strong><span data-ar="ريال سعودي" data-en="SAR">ريال سعودي</span></div>
+            <div class="saving-note" data-ar="وفّرت 75 ريال" data-en="You save SAR 75">وفّرت 75 ريال</div>
+            <ul class="package-features">
+              <li data-ar="صفحة واحدة تضم حتى 6 أقسام." data-en="One page with up to 6 sections.">صفحة واحدة تضم حتى 6 أقسام.</li>
+              <li data-ar="تصميم مخصص حسب طبيعة المشروع." data-en="A design tailored to your project.">تصميم مخصص حسب طبيعة المشروع.</li>
+              <li data-ar="تجاوب مع أحجام الشاشات المختلفة." data-en="Responsive across different screen sizes.">تجاوب مع أحجام الشاشات المختلفة.</li>
+              <li data-ar="مراجعة نهائية قبل التسليم." data-en="A final review before delivery.">مراجعة نهائية قبل التسليم.</li>
+            </ul>
+            <button class="cta package-cta" data-go="contact" data-ar="اختار الباقة دي" data-en="Choose this package">اختار الباقة دي</button>
+          </article>
+        </div>
+
+        <!-- توضيح سياسة التعليقات داخل الكود حتى يعرف العميل ما الذي سيستلمه. -->
+        <div class="code-comments-note">
+          <strong data-ar="الكود والتعليقات" data-en="CODE COMMENTS">الكود والتعليقات</strong>
+          <p data-ar="كل باقة تشمل كودًا منظمًا وتعليقات عربية تشرح وظيفة الأقسام والأجزاء المهمة. لو طلبت نسخة تسليم بدون تعليقات داخل الكود، يُضاف 10% على السعر لتجهيز نسخة منفصلة." data-en="Every package includes organized code with Arabic comments explaining the main sections and important parts. A comment-free delivery copy costs an additional 10% because it is prepared as a separate version.">كل باقة تشمل كودًا منظمًا وتعليقات عربية تشرح وظيفة الأقسام والأجزاء المهمة. لو طلبت نسخة تسليم بدون تعليقات داخل الكود، يُضاف 10% على السعر لتجهيز نسخة منفصلة.</p>
+        </div>
+
+        <!-- ملاحظة الأسعار: الأسعار استرشادية بالريال السعودي وتختلف حسب تفاصيل كل مشروع. -->
+        <p class="pricing-disclaimer" data-ar="* الأسعار المعروضة هي أسعار البداية بعد خصم الافتتاح 30%: 35 بدل 50، و105 بدل 150، و175 بدل 250 ريالًا لباقة PLUS. قد يزيد السعر حسب تفاصيل الموقع والإضافات المطلوبة." data-en="* Prices are starting estimates in SAR after the 30% opening discount: 35 instead of 50, 105 instead of 150, and 175 instead of 250 for PLUS. Final prices may increase depending on the website details and requested add-ons.">* الأسعار المعروضة هي أسعار البداية بعد خصم الافتتاح 30%: 35 بدل 50، و105 بدل 150، و175 بدل 250 ريالًا لباقة PLUS. قد يزيد السعر حسب تفاصيل الموقع والإضافات المطلوبة.</p>
       </section>
 
       <!-- صفحة التواصل: روابط منصات الفريق. -->
@@ -841,7 +1071,7 @@ body.dark .logo-wrap,body.dark .logo-wrap:before {
 <nav class="bottom-nav" aria-label="التنقل الرئيسي">
     <button class="active" data-page="home" data-ar="الرئيسية" data-en="Home">الرئيسية</button>
     <button data-page="about" data-ar="عن الفريق" data-en="About">عن الفريق</button>
-    <button data-page="projects" data-ar="خدماتنا" data-en="Services">خدماتنا</button>
+    <button data-page="projects" data-ar="باقاتنا" data-en="Packages">باقاتنا</button>
     <button data-page="contact" data-ar="تواصل" data-en="Contact">تواصل</button>
   </nav>
 
