@@ -174,7 +174,102 @@
     body:not(.light) header.topbar { --line:#34343a; --panel2:#1c1c22; --ink:#f5f5f5; }
     body header.topbar .lang-toggle:hover, body header.topbar .theme-toggle:hover { border-color:#f5c20a; box-shadow:0 0 0 1px #f5c20a; }
     body header.topbar .theme-toggle { padding: 0; line-height: 1; }
-  </style>
+  /* Shared navigation sizing and placement */
+body header.topbar {
+  position:fixed; top:8px; left:50%; transform:translateX(-50%);
+  z-index:20; margin:0; width:min(380px, calc(100% - 24px));
+  max-width:none; height:74px; padding:8px 16px;
+  display:flex; align-items:center; justify-content:center;
+  border-radius:40px; border:1px solid #38383e;
+}
+body header.topbar .top-pill { display:flex; align-items:center; justify-content:center; gap:12px; direction:ltr; }
+body header.topbar .lang-toggle { width:86px; min-width:86px; height:42px; margin:0; }
+body header.topbar .theme-toggle { width:42px; height:42px; margin:0; padding:0; }
+body header.topbar .brand { font:900 21px "Exo 2", sans-serif; letter-spacing:4px; }
+body .bottom-nav {
+  position:fixed; bottom:8px; left:50%; transform:translateX(-50%);
+  z-index:20; margin:0; width:min(736px, calc(100% - 24px)); max-width:none;
+  min-height:80px; padding:8px; gap:8px; display:flex; flex-wrap:nowrap;
+  align-items:center; justify-content:center; border-radius:40px;
+}
+body .bottom-nav > button, body .bottom-nav > a {
+  flex:1 1 0; min-width:0; min-height:50px; margin:0;
+  display:flex; align-items:center; justify-content:center;
+  padding:9px 12px; border:1px solid transparent; border-radius:28px;
+  background:#f5c20a; color:#111; text-decoration:none;
+  font:400 16px/1.7 Cairo, sans-serif; white-space:nowrap;
+}
+body .bottom-nav > .active, body .bottom-nav > [aria-current="page"] {
+  font-weight:800; border-color:#111; box-shadow:inset 0 0 0 1px #111;
+}
+@media(max-width:700px) {
+  body header.topbar { height:58px; top:6px; }
+  body header.topbar .theme-toggle { width:35px; height:35px; }
+  body header.topbar .brand { font-size:18px; }
+  body .bottom-nav { min-height:54px; padding:5px; gap:3px; bottom:6px; }
+  body .bottom-nav > button, body .bottom-nav > a {
+    min-height:40px; padding:5px 2px; font-size:clamp(10px, 2.8vw, 14px);
+  }
+}
+body { min-height:100dvh; padding:90px 16px 96px; }
+body main { margin:auto; max-width:100%; }
+@media(max-width:700px) { body { padding:70px 16px 66px; } }
+/* Navigation proportions from the desktop reference */
+@media(min-width:701px) {
+  body header.topbar {
+    top:0; width:380px; height:74px; padding:8px 20px;
+  }
+  body header.topbar .top-pill { gap:16px; }
+  body header.topbar .lang-toggle { width:106px; min-width:106px; height:52px; font-size:15px; }
+  body header.topbar .theme-toggle { width:52px; height:52px; font-size:25px; }
+  body header.topbar .brand { font-size:26px; }
+  body .bottom-nav {
+    bottom:12px; width:min(736px, calc(100% - 24px)); height:80px;
+    padding:9px 10px; gap:8px;
+  }
+  body .bottom-nav > button, body .bottom-nav > a {
+    flex:1 1 auto; min-height:58px; padding:10px 22px;
+    font-size:20px; line-height:1.5;
+  }
+}
+
+/* Keep navigation visible and leave space around content */
+body header.topbar {
+  position:fixed; top:8px; left:50%; transform:translateX(-50%); z-index:30;
+}
+body .bottom-nav {
+  position:fixed; bottom:12px; left:50%; transform:translateX(-50%); z-index:30;
+}
+@media(min-width:701px) {
+  body header.topbar { top:0; }
+}
+body { min-height:100dvh; padding:90px 16px 116px; }
+body main { flex:0 0 auto; }
+@media(max-width:700px) {
+  body { padding:70px 16px 80px; }
+  body .bottom-nav { bottom:6px; }
+}
+/* Scroll the login panel within the space between the fixed bars */
+body {
+  height:100dvh;
+  min-height:0;
+  overflow:hidden;
+  padding:90px 16px 112px;
+}
+body main {
+  flex:0 1 auto;
+  min-height:0;
+  max-height:100%;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  margin:auto;
+}
+body header.topbar { position:fixed; }
+body .bottom-nav { position:fixed; }
+@media(max-width:700px) {
+  body { padding:70px 16px 76px; }
+}
+</style>
 </head>
 <body>
   <header class="topbar">
