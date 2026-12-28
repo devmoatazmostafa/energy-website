@@ -307,7 +307,7 @@ body main {
   padding:8px; overflow:hidden; max-height:none;
   --scroll-track:#242429; --scroll-thumb:#f5c20a;
 }
-body.light main { --scroll-track:#e6e6ea; --scroll-thumb:#a77e00; }
+body.light main { --scroll-track:#e6e6ea; --scroll-thumb:#f5c20a; }
 .login-scroll {
   padding:36px 37px 32px;
   max-height:calc(100dvh - 220px);
@@ -325,6 +325,35 @@ body.light main { --scroll-track:#e6e6ea; --scroll-thumb:#a77e00; }
 @media(max-width:700px) {
   .login-scroll { padding:22px 14px 18px; max-height:calc(100dvh - 162px); }
 }
+
+/* Shared header dimensions */
+body header.topbar {
+  box-sizing:border-box; width:min(380px, calc(100% - 24px));
+  min-width:0; max-width:none; height:74px; padding:8px 20px;
+  display:flex; align-items:center; justify-content:center;
+}
+body header.topbar .top-pill { display:flex; align-items:center; gap:16px; direction:ltr; }
+body header.topbar .lang-toggle {
+  box-sizing:border-box; flex:0 0 106px; width:106px; min-width:106px; height:52px;
+  font:700 15px/1 "Exo 2", sans-serif; margin:0;
+}
+body header.topbar .theme-toggle {
+  box-sizing:border-box; flex:0 0 52px; width:52px; height:52px;
+  padding:0; margin:0; font-size:25px;
+}
+body header.topbar .brand {
+  font:900 26px/1.2 "Exo 2", sans-serif; letter-spacing:4px; padding:0 4px;
+}
+@media(max-width:700px) {
+  body header.topbar { width:max-content; max-width:calc(100% - 24px); height:58px; padding:7px 14px; }
+  body header.topbar .top-pill { gap:10px; }
+  body header.topbar .lang-toggle { flex:0 0 86px; width:86px; min-width:86px; height:40px; font-size:12px; }
+  body header.topbar .theme-toggle { flex:0 0 35px; width:35px; height:35px; font-size:20px; }
+  body header.topbar .brand { font-size:18px; }
+}
+body main { --scroll-thumb:#f5c20a; }
+body.light main { --scroll-thumb:#f5c20a; }
+.login-scroll::-webkit-scrollbar-thumb { background:#f5c20a; }
 </style>
 </head>
 <body>
