@@ -1123,6 +1123,35 @@ body header.topbar .brand {
   body header.topbar .theme-toggle { flex:0 0 35px; width:35px; height:35px; font-size:20px; }
   body header.topbar .brand { font-size:18px; }
 }
+
+/* Equal distance from both screen edges */
+body { --edge-space:12px; --content-gap:24px; }
+body header.topbar { top:var(--edge-space); }
+body .bottom-nav { bottom:var(--edge-space); }
+@media(max-width:700px) {
+  body { --edge-space:8px; --content-gap:12px; }
+}
+body {
+  padding:calc(74px + var(--edge-space) + var(--content-gap)) 16px
+          calc(80px + var(--edge-space) + var(--content-gap));
+}
+body .game { margin:0 auto; height:100%; }
+body .panel {
+  --scroll-track:#e6e6ea; --scroll-thumb:#f5c20a;
+  scrollbar-width:auto; scrollbar-color:auto;
+}
+body.dark .panel { --scroll-track:#242429; }
+body .panel::-webkit-scrollbar { width:8px; }
+body .panel::-webkit-scrollbar-track { background:var(--scroll-track); border-radius:8px; }
+body .panel::-webkit-scrollbar-thumb { background:var(--scroll-thumb); border:0; border-radius:8px; }
+body .panel::-webkit-scrollbar-button { display:none; }
+@supports not selector(::-webkit-scrollbar) {
+  body .panel { scrollbar-width:thin; scrollbar-color:var(--scroll-thumb) var(--scroll-track); }
+}
+@media(max-width:700px) {
+  body { padding:calc(58px + var(--edge-space) + var(--content-gap)) 10px
+                calc(54px + var(--edge-space) + var(--content-gap)); }
+}
 </style>
 </head>
 <body>
