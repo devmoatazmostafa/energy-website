@@ -1064,6 +1064,39 @@ body .game {
   }
   body .game { height:100%; margin:0 auto; }
 }
+
+/* Identical navigation dimensions on both pages */
+body header.topbar {
+  position:fixed; left:50%; transform:translateX(-50%);
+  top:0; width:min(380px, calc(100% - 24px)); height:74px;
+  padding:8px 20px; box-sizing:border-box;
+}
+body header.topbar .top-pill { gap:16px; }
+body header.topbar .lang-toggle { width:106px; min-width:106px; height:52px; font-size:15px; }
+body header.topbar .theme-toggle { width:52px; height:52px; font-size:25px; }
+body header.topbar .brand { font-size:26px; }
+body .bottom-nav {
+  position:fixed; left:50%; transform:translateX(-50%); bottom:12px;
+  width:min(736px, calc(100% - 24px)); height:80px; min-height:80px;
+  padding:9px 10px; gap:8px; box-sizing:border-box;
+}
+body .bottom-nav > button, body .bottom-nav > a {
+  flex:1 1 auto; min-width:0; min-height:58px; padding:10px 22px;
+  font:400 20px/1.5 Cairo, sans-serif; margin:0;
+  display:flex; align-items:center; justify-content:center;
+}
+body .bottom-nav > .active, body .bottom-nav > [aria-current="page"] { font-weight:800; }
+@media(max-width:700px) {
+  body header.topbar { top:8px; width:max-content; height:58px; padding:7px 14px; }
+  body header.topbar .top-pill { gap:10px; }
+  body header.topbar .lang-toggle { width:86px; min-width:86px; height:40px; font-size:12px; }
+  body header.topbar .theme-toggle { width:35px; height:35px; font-size:20px; }
+  body header.topbar .brand { font-size:18px; }
+  body .bottom-nav { width:calc(100% - 20px); height:54px; min-height:54px; bottom:6px; gap:3px; padding:5px; }
+  body .bottom-nav > button, body .bottom-nav > a {
+    min-height:40px; padding:5px 2px; font-size:clamp(10px, 2.8vw, 14px);
+  }
+}
 </style>
 </head>
 <body>
