@@ -354,6 +354,26 @@ body header.topbar .brand {
 body main { --scroll-thumb:#f5c20a; }
 body.light main { --scroll-thumb:#f5c20a; }
 .login-scroll::-webkit-scrollbar-thumb { background:#f5c20a; }
+
+/* Equal distance from both screen edges */
+body { --edge-space:12px; --content-gap:24px; }
+body header.topbar { top:var(--edge-space); }
+body .bottom-nav { bottom:var(--edge-space); }
+@media(max-width:700px) {
+  body { --edge-space:8px; --content-gap:12px; }
+}
+body {
+  height:100dvh; min-height:0; overflow:hidden;
+  padding:calc(74px + var(--edge-space) + var(--content-gap)) 16px
+          calc(80px + var(--edge-space) + var(--content-gap));
+}
+body main { max-height:100%; }
+.login-scroll { max-height:calc(100dvh - 242px); }
+@media(max-width:700px) {
+  body { padding:calc(58px + var(--edge-space) + var(--content-gap)) 16px
+                calc(54px + var(--edge-space) + var(--content-gap)); }
+  .login-scroll { max-height:calc(100dvh - 168px); }
+}
 </style>
 </head>
 <body>
