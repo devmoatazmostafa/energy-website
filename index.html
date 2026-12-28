@@ -1044,6 +1044,26 @@ body .bottom-nav {
     height:min(75.6dvh, calc(86.6dvh - 116px));
   }
 }
+
+/* Equal gaps between the content and both fixed navigation bars */
+body {
+  --navigation-gap:24px;
+  height:100dvh;
+  padding:calc(74px + var(--navigation-gap)) 16px calc(92px + var(--navigation-gap));
+}
+body .game {
+  margin:0 auto;
+  height:100%;
+  min-height:0;
+  flex:0 1 auto;
+}
+@media(max-width:700px) {
+  body {
+    --navigation-gap:12px;
+    padding:calc(66px + var(--navigation-gap)) 10px calc(60px + var(--navigation-gap));
+  }
+  body .game { height:100%; margin:0 auto; }
+}
 </style>
 </head>
 <body>
